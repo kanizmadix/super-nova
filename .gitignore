@@ -1,8 +1,16 @@
 __pycache__/
 *.pyc
 *.pyo
+*.pyd
 .venv/
 venv/
+env/
 .DS_Store
 .nova/
 *.wav
+*.log
+.idea/
+.vscode/
+*.egg-info/
+build/
+dist/
