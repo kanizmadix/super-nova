@@ -1,8 +1,159 @@
-<!doctype html>
-<html><head><title>Nova</title><link rel="stylesheet" href="/static/style.css"></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nova · Multilingual Voice OS</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A4%96%3C/text%3E%3C/svg%3E" />
+</head>
 <body>
-<h1>Nova</h1>
-<button id="mic">Mic</button>
-<div id="history"></div>
-<script src="/static/app.js"></script>
-</body></html>
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">🤖</span>
+      <span class="name">Nova</span>
+      <span class="tag">• Multilingual Voice OS</span>
+    </div>
+    <div class="header-right">
+      <label class="multi-toggle" title="Toggle multilingual mode">
+        <input id="multi-toggle" type="checkbox" />
+        <span class="multi-toggle-track"><span class="multi-toggle-thumb"></span></span>
+        <span class="multi-toggle-label">multilingual</span>
+      </label>
+      <div class="status">
+        <span id="status-dot" class="dot offline"></span>
+        <span id="status-text">connecting…</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Language picker bar -->
+  <nav id="language-picker" class="language-picker" aria-label="Language picker">
+    <div class="lp-label">language</div>
+    <div id="lang-chips" class="lp-chips">
+      <!-- chips injected by app.js -->
+    </div>
+  </nav>
+
+  <main class="grid">
+    <!-- LEFT: voice + transcript -->
+    <section class="panel main-panel">
+      <div class="panel-head">
+        <h2>Conversation</h2>
+        <div class="panel-actions">
+          <span id="active-lang-tag" class="active-lang-tag">EN · English</span>
+          <button id="clear-chat" class="ghost-btn" title="Clear conversation">clear</button>
+        </div>
+      </div>
+
+      <div id="chat" class="chat" aria-live="polite"></div>
+
+      <div class="mic-area">
+        <canvas id="viz" width="400" height="80" aria-hidden="true"></canvas>
+        <button id="mic-btn" class="mic-btn" aria-label="Hold to talk">
+          <span class="mic-ring"></span>
+          <span id="flag-indicator" class="flag-indicator" aria-hidden="true">EN</span>
+          <svg class="mic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" y1="19" x2="12" y2="23"/>
+            <line x1="8" y1="23" x2="16" y2="23"/>
+          </svg>
+        </button>
+        <div class="mic-hint">
+          <kbd>SPACE</kbd> hold to talk · click to toggle
+        </div>
+      </div>
+
+      <form id="text-form" class="text-input">
+        <input id="text-box" type="text" placeholder="Type a command for Nova…" autocomplete="off" />
+        <button type="submit" class="send-btn">Send</button>
+      </form>
+    </section>
+
+    <!-- RIGHT: history + facts + translation panel -->
+    <aside class="panel side-panel">
+      <div class="panel-head">
+        <h2>Memory</h2>
+        <div class="tabs">
+          <button class="tab active" data-tab="history">history</button>
+          <button class="tab" data-tab="facts">facts</button>
+          <button class="tab" data-tab="reminders">reminders</button>
+          <button class="tab" data-tab="translate">translate</button>
+        </div>
+      </div>
+
+      <div id="tab-history" class="tab-pane active">
+        <div id="history-list" class="history-list">
+          <div class="empty">No commands yet.</div>
+        </div>
+      </div>
+
+      <div id="tab-facts" class="tab-pane">
+        <div id="facts-list" class="chips">
+          <div class="empty">No stored facts.</div>
+        </div>
+      </div>
+
+      <div id="tab-reminders" class="tab-pane">
+        <div id="reminders-list" class="reminders">
+          <div class="empty">No reminders.</div>
+        </div>
+      </div>
+
+      <!-- Translation panel -->
+      <div id="tab-translate" class="tab-pane">
+        <div class="translate-panel">
+          <div class="tp-row">
+            <label>From
+              <select id="tp-src" class="tp-select"></select>
+            </label>
+            <button id="tp-swap" class="ghost-btn" title="Swap">⇄</button>
+            <label>To
+              <select id="tp-tgt" class="tp-select"></select>
+            </label>
+          </div>
+          <textarea id="tp-input" class="tp-input" rows="3" placeholder="Enter text to translate…"></textarea>
+          <div class="tp-actions">
+            <button id="tp-translate" class="send-btn small">Translate</button>
+            <button id="tp-detect" class="ghost-btn" title="Detect language">detect</button>
+            <button id="tp-translit" class="ghost-btn" title="Transliterate">translit</button>
+          </div>
+          <div class="tp-result-label">result</div>
+          <div id="tp-result" class="tp-result">—</div>
+          <div class="tp-result-actions">
+            <button id="tp-copy" class="ghost-btn" title="Copy">copy</button>
+            <button id="tp-speak" class="ghost-btn" title="Speak">▶ speak</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- AI4Bharat showcase banner -->
+  <section class="ai4bharat-banner">
+    <div class="ai4b-left">
+      <div class="ai4b-logo" aria-hidden="true">A4B</div>
+      <div class="ai4b-text">
+        <div class="ai4b-title">Powered by <strong>AI4Bharat</strong> · IIT Madras</div>
+        <div class="ai4b-models">IndicTrans2 • IndicConformer • Parler-TTS • IndicXlit</div>
+      </div>
+    </div>
+    <div class="ai4b-links">
+      <button class="ai4b-link" data-action="translate">Translate</button>
+      <button class="ai4b-link" data-action="transliterate">Transliterate</button>
+      <button class="ai4b-link" data-action="detect">Detect Language</button>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>Press <kbd>SPACE</kbd> to talk · <kbd>Enter</kbd> to send · <kbd>Esc</kbd> to cancel</span>
+    <span id="mode-tag" class="mode-tag">server mode</span>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
