@@ -1,1 +1,2 @@
-body { font-family: system-ui; margin: 0; }
+body { font-family: system-ui; margin: 0; background: #111; color: #eee; }
+.card { background: #222; border-radius: 12px; padding: 16px; margin: 8px; }
