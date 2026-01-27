@@ -1,4 +1,11 @@
 const ws = new WebSocket("ws://" + location.host + "/ws");
-ws.onmessage = e => console.log(e.data);
-const mic = document.getElementById("mic");
-mic.onclick = () => alert("recording soon");
+let mediaRecorder = null;
+let chunks = [];
+
+async function startRec(){
+  const s = await navigator.mediaDevices.getUserMedia({audio:true});
+  mediaRecorder = new MediaRecorder(s);
+  mediaRecorder.ondataavailable = e => chunks.push(e.data);
+  mediaRecorder.start();
+}
+function stopRec(){ mediaRecorder.stop(); }
