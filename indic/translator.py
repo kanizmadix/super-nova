@@ -10,5 +10,9 @@ class Translator:
             from IndicTransToolkit import IndicProcessor
             self.toolkit = IndicProcessor()
         except ImportError:
-            return text
+            try:
+                from googletrans import Translator as GT
+                return GT().translate(text, src=src, dest=tgt).text
+            except Exception:
+                return text
         return text
