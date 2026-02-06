@@ -7,3 +7,7 @@ def number_to_words(n, lang="en"):
 
 def format_currency(amount, lang="en"):
     return f"{amount}"
+
+
+def format_time(t, lang="en"):
+    return t.strftime("%H:%M")
