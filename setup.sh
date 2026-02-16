@@ -6,3 +6,7 @@ if [[ "$OSTYPE" == "darwin"* ]]; then
 else
   sudo apt-get install -y portaudio19-dev
 fi
+echo "creating venv"
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
