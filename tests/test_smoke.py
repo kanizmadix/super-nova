@@ -222,3 +222,4 @@ def test_server_routes_registered():
     paths = {getattr(r, "path", None) for r in server.app.routes}
     for path in ("/languages", "/translate", "/transliterate", "/detect", "/health"):
         assert path in paths, f"missing route: {path}"
+
