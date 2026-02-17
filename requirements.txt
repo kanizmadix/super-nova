@@ -1,5 +1,6 @@
-faster-whisper
-sounddevice
-numpy
-pyttsx3
-piper-tts
+faster-whisper>=1.0.0
+sounddevice>=0.4.6
+numpy>=1.24
+pyttsx3>=2.90
+scipy>=1.10
+pyobjc>=9.0 ; platform_system=="Darwin"
