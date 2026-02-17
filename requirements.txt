@@ -1,1 +1,3 @@
-# Core dependencies
+faster-whisper
+sounddevice
+numpy
