@@ -1,0 +1,2 @@
+# Indic dependencies
+indic-transliteration
