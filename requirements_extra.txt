@@ -1,1 +1,6 @@
-# Optional extras
+fastapi>=0.110
+uvicorn[standard]>=0.27
+python-multipart>=0.0.9
+pynput>=1.7.6
+websockets>=12.0
+soundfile>=0.12.1
