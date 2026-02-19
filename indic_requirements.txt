@@ -1,2 +1,36 @@
-# Indic dependencies
-indic-transliteration
+# indic.* module dependencies for super-nova
+# Install with:  pip install -r indic_requirements.txt
+#
+# Heads-up: total disk footprint after first run (incl. model caches)
+# is roughly 6-8 GB. Run RAM ~ 4-8 GB on CPU.
+
+# --- core ML stack -------------------------------------------------------
+torch>=2.0
+transformers>=4.40
+accelerate>=0.30
+sentencepiece>=0.1.99
+
+# --- IndicTrans2 ---------------------------------------------------------
+# Hosted on PyPI but sometimes lags; install from source if needed:
+#   pip install git+https://github.com/VarunGumma/IndicTransToolkit
+IndicTransToolkit
+
+# --- TTS ----------------------------------------------------------------
+# Parler-TTS isn't on PyPI; install from GitHub:
+#   pip install git+https://github.com/huggingface/parler-tts.git
+parler-tts
+
+# --- Transliteration ----------------------------------------------------
+ai4bharat-transliteration
+
+# --- ASR fallback (faster-whisper preferred; openai-whisper fine too) ---
+faster-whisper>=1.0
+# openai-whisper                # uncomment if you prefer openai-whisper
+
+# --- Audio I/O ----------------------------------------------------------
+soundfile>=0.12
+librosa>=0.10
+sounddevice>=0.4
+
+# --- Optional: 4-bit quantization (CUDA only) ---------------------------
+# bitsandbytes>=0.43
