@@ -12,3 +12,7 @@ Nova is a local-first voice assistant.
 ```
 bash setup.sh
 ```
+
+## Languages
+- English
+- Hindi, Tamil, Telugu, Bengali, and more via indic stack
