@@ -171,5 +171,3 @@ def list_input_devices() -> list[dict]:
         return []
     devs = sd.query_devices()
     return [d for d in devs if d.get("max_input_channels", 0) > 0]
-
-# tweak
