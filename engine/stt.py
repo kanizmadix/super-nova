@@ -80,3 +80,5 @@ class WhisperSTT:
         except Exception as e:
             print(f"[stt] transcribe error: {e}", flush=True)
             return ""
+
+# tweak
