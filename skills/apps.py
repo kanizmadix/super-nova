@@ -73,5 +73,3 @@ def open_app(verb_unused, app_name: str) -> str:
         return f"I couldn't find an app called {app_name}"
     except Exception as e:
         return f"I had trouble opening that app: {e}"
-
-# tweak
