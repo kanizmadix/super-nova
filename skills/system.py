@@ -70,3 +70,5 @@ def lock_screen(*_args) -> str:
         return "Locking the screen"
     except Exception as e:
         return f"I couldn't lock the screen: {e}"
+
+# tweak
