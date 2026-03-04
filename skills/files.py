@@ -74,5 +74,3 @@ def list_files(directory: str) -> str:
         return f"{count} items in {directory}: {preview}{more}"
     except Exception as e:
         return f"I couldn't list that folder: {e}"
-
-# tweak
