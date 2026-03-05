@@ -109,5 +109,3 @@ def about(*_args) -> str:
 
 def goodbye(*_args) -> str:
     return "Goodbye!"
-
-# tweak
