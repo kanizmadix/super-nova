@@ -236,5 +236,3 @@ def transcribe(
     if _default is None:
         _default = IndicASR()
     return _default.transcribe(audio, language=language, sample_rate=sample_rate)
-
-# tweak
