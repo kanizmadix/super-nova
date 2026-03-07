@@ -236,3 +236,5 @@ def translate_batch(texts: List[str], src: str = "auto", tgt: str = "en") -> Lis
     """Translate a list of strings. Currently calls `translate` per item;
     keeping the API for future batched-inference optimization."""
     return [translate(t, src, tgt) for t in texts]
+
+# tweak
