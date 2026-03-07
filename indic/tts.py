@@ -204,5 +204,3 @@ def speak(text: str, language: str = "hi") -> None:
     if _default is None:
         _default = IndicTTS()
     _default.speak(text, language=language)
-
-# tweak
