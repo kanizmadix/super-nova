@@ -101,5 +101,3 @@ def detect_script(text: str, default: str = "Unknown") -> str:
 def script_distribution(text: str) -> Dict[str, int]:
     """Return the raw bucket counts. Useful for debugging mixed text."""
     return _count_buckets(text)
-
-# tweak
