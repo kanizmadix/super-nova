@@ -75,4 +75,3 @@ def handle_command(cmd: str) -> str:
 ## License
 
 MIT.
-
