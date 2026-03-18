@@ -1,3 +1,5 @@
 # Contributing
 
 Thanks for your interest in contributing!
+
+Section 1: keep PRs small.
