@@ -167,3 +167,4 @@ if __name__ == "__main__":
     print("Facts:", m.list_facts())
     print("History:", m.get_history(5))
     print("Reminders:", m.get_reminders())
+# note 6
