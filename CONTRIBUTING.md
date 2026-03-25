@@ -5,3 +5,5 @@ Thanks for your interest in contributing!
 Section 1: keep PRs small.
 
 Section 9: keep PRs small.
+
+Section 17: keep PRs small.
