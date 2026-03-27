@@ -5,3 +5,4 @@ All notable changes will be documented here.
 - entry 8
 - entry extra-15
 - entry 16
+- entry extra-23
