@@ -169,3 +169,4 @@ if __name__ == "__main__":
     print("Reminders:", m.get_reminders())
 # note 6
 # note 14
+# note 22
