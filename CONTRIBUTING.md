@@ -7,3 +7,5 @@ Section 1: keep PRs small.
 Section 9: keep PRs small.
 
 Section 17: keep PRs small.
+
+Section 25: keep PRs small.
