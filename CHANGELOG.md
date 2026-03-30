@@ -7,3 +7,4 @@ All notable changes will be documented here.
 - entry 16
 - entry extra-23
 - entry 24
+- entry extra-31
