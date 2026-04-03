@@ -2,7 +2,7 @@ name: CI
 on: [push, pull_request]
 jobs:
   lint:
-    runs-on: ubuntu-latest # rev 34 # rev 26 # rev 18 # rev 10 # rev 2
+    runs-on: ubuntu-latest # rev 42 # rev 34 # rev 26 # rev 18 # rev 10 # rev 2
     steps:
       - uses: actions/checkout@v4
 # rev 2
@@ -10,3 +10,4 @@ jobs:
 # rev 18
 # rev 26
 # rev 34
+# rev 42
