@@ -12,3 +12,4 @@ All notable changes will be documented here.
 - entry extra-39
 - entry 40
 - entry extra-47
+- entry 48
