@@ -13,3 +13,4 @@ All notable changes will be documented here.
 - entry 40
 - entry extra-47
 - entry 48
+- entry extra-55
