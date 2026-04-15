@@ -19,3 +19,4 @@ All notable changes will be documented here.
 - entry 64
 - entry extra-71
 - entry 72
+- entry extra-79
