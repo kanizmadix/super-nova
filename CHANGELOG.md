@@ -23,3 +23,4 @@ All notable changes will be documented here.
 - entry 80
 - entry extra-87
 - entry 88
+- entry extra-95
