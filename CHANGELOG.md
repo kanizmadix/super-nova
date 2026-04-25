@@ -28,3 +28,4 @@ All notable changes will be documented here.
 - entry extra-103
 - entry 104
 - entry extra-111
+- entry 112
