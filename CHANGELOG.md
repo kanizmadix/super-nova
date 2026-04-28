@@ -30,3 +30,4 @@ All notable changes will be documented here.
 - entry extra-111
 - entry 112
 - entry extra-119
+- entry 120
