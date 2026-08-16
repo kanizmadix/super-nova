@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nova — Multilingual Offline Voice Assistant — super-nova</title>
+<meta name="description" content="Local wake-word voice assistant for English plus 22 Indian languages">
+<link rel="canonical" href="https://kanizmadix.github.io/super-nova/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nova — Multilingual Offline Voice Assistant">
+<meta property="og:description" content="Local wake-word voice assistant for English plus 22 Indian languages">
+<meta property="og:url" content="https://kanizmadix.github.io/super-nova/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#08080b">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="https://kanizmadix.github.io/portfolio-site/">&larr; Kanishk S / projects</a>
+    <nav aria-label="Sections">
+      <a href="#highlights">Highlights</a>
+      <a href="#quickstart">Run it</a>
+      <a href="#api">API</a>
+      <a href="https://github.com/kanizmadix/super-nova">Source</a>
+    </nav>
+  </div>
+</div>
+
+<main id="main">
+  <header class="hero wrap">
+    <p class="eyebrow">super-nova</p>
+    <h1>Nova — Multilingual Offline Voice Assistant</h1>
+    <p class="tagline">Local wake-word voice assistant for English plus 22 Indian languages</p>
+    <div class="badges"><span class="badge local">Runs locally</span><span class="badge">No API key needed</span><span class="badge">Python 3.10+</span><span class="badge">12 endpoints</span></div>
+    <div class="cta-row">
+      <a class="btn primary" href="https://github.com/kanizmadix/super-nova"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg> View source</a>
+      <a class="btn" href="#quickstart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 8l3 3-3 3m5 1h5"/><rect x="3" y="4" width="18" height="16" rx="2"/></svg> Run it locally</a>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <section id="about" aria-labelledby="about-h">
+      <h2 id="about-h">What it does</h2>
+      <p class="lede">Nova is a Python voice assistant that runs on your own machine: it listens for &quot;Hey Nova&quot;, transcribes speech with faster-whisper, and dispatches commands through a regex skill router (apps, web search, system info, media keys, files, calculator, weather, jokes). It ships two interfaces, a terminal wake-word/push-to-talk loop and a FastAPI dashboard on localhost, and adds translation, transliteration, ASR and TTS for 22 Indian languages via AI4Bharat models. It is aimed at developers who want a hackable, no-cloud assistant and are willing to download several GB of models locally.</p>
+    </section>
+
+    <section id="highlights" aria-labelledby="hl-h">
+      <h2 id="hl-h">Highlights</h2>
+      <p class="section-note">Every item below is implemented in the repo.</p>
+      <ul class="grid">
+        <li class='card'><h3>Wake-word CLI loop</h3><p>`python nova.py` runs a continuous microphone loop with an energy-based VAD and triggers on &quot;nova&quot;, &quot;hey nova&quot;, &quot;hi nova&quot; or &quot;ok/okay nova&quot;. English speech-to-text uses faster-whisper `base.en` on CPU with int8 compute; the model (~140 MB) downloads on first run and caches under ~/.cache/huggingface.</p></li>
+<li class='card'><h3>Push-to-talk and local dashboard</h3><p>`python ptt.py` records while the spacebar is held (pynput) and stops on ESC. `python server.py` starts a FastAPI + Uvicorn dashboard on http://127.0.0.1:8765 with a browser UI that captures mic audio via getUserMedia, streams audio over a `/ws` WebSocket, and can speak replies with the browser SpeechSynthesis API.</p></li>
+<li class='card'><h3>Regex skill dispatcher</h3><p>actions.py matches commands against an ordered pattern list and routes them to skill modules for apps, web, system, media, files, automation and info. Weather calls the keyless wttr.in service; the calculator only evaluates expressions matching a digits-and-operators whitelist.</p></li>
+<li class='card'><h3>23-language translation via IndicTrans2</h3><p>indic/translator.py wraps the distilled AI4Bharat models `indictrans2-en-indic-dist-200M` and `indictrans2-indic-en-dist-200M` (~800 MB each). Indic-to-Indic pairs are bridged through English, and IndicTransToolkit&#x27;s IndicProcessor is used when installed, with a manual language-tag fallback otherwise.</p></li>
+<li class='card'><h3>Indic ASR, TTS and transliteration</h3><p>indic/asr.py prefers `ai4bharat/indic-conformer-600m-multilingual` and falls back to faster-whisper `small`; indic/tts.py generates 24 kHz audio with `ai4bharat/indic-parler-tts` from a natural-language voice description; indic/transliterator.py uses the `ai4bharat-transliteration` (IndicXlit) engine for Roman-to-Indic and back.</p></li>
+<li class='card'><h3>Lazy loading with soft fallbacks</h3><p>Heavy models are imported inside `_load()` methods, so `import indic` never triggers a download, and optional dependencies are wrapped in try/except so the dashboard still runs English-only. Language detection is pure Python Unicode-block counting with no model at all, and history, facts and reminders are stored in a local JSON file at ~/.nova/memory.json.</p></li>
+      </ul>
+    </section>
+
+    <section id="stack" aria-labelledby="stack-h">
+      <h2 id="stack-h">Built with</h2>
+      <ul class="pills">
+        <li>Python 3.10+</li>
+<li>faster-whisper</li>
+<li>PyTorch</li>
+<li>Transformers</li>
+<li>AI4Bharat IndicTrans2</li>
+<li>AI4Bharat IndicConformer</li>
+<li>AI4Bharat Indic-Parler-TTS</li>
+<li>AI4Bharat IndicXlit (ai4bharat-transliteration)</li>
+<li>FastAPI</li>
+<li>Uvicorn</li>
+<li>WebSockets</li>
+<li>sounddevice / PortAudio</li>
+<li>pyttsx3 (macOS `say` fallback)</li>
+<li>NumPy</li>
+<li>SciPy</li>
+<li>pynput</li>
+<li>Vanilla JS + HTML/CSS dashboard</li>
+      </ul>
+    </section>
+
+    <section id="quickstart" aria-labelledby="qs-h">
+      <h2 id="qs-h">Run it locally</h2>
+      <p class="section-note">No API key is involved, so there is nothing to configure beyond the dependencies.</p>
+      <div class="codewrap">
+        <div class="codebar">
+          <span>shell</span>
+          <button class="copy-btn" type="button" data-copy="git clone https://github.com/kanizmadix/super-nova.git
+cd super-nova
+chmod +x setup.sh
+./setup.sh
+source .venv/bin/activate
+pip install -r requirements_extra.txt
+python quickstart.py
+python nova.py
+pip install -r indic_requirements.txt
+python server.py">Copy</button>
+        </div>
+        <pre><code><span class="p">$ </span>git clone https://github.com/kanizmadix/super-nova.git
+<span class="p">$ </span>cd super-nova
+<span class="p">$ </span>chmod +x setup.sh
+<span class="p">$ </span>./setup.sh
+<span class="p">$ </span>source .venv/bin/activate
+<span class="p">$ </span>pip install -r requirements_extra.txt
+<span class="p">$ </span>python quickstart.py
+<span class="p">$ </span>python nova.py
+<span class="c"># optional: multilingual AI4Bharat support (~6-8 GB of models on first use)</span>
+<span class="p">$ </span>pip install -r indic_requirements.txt
+<span class="c"># optional: browser dashboard instead of the CLI loop</span>
+<span class="p">$ </span>python server.py</code></pre>
+      </div>
+    </section>
+
+    <section id="config" aria-labelledby="cfg-h">
+      <h2 id="cfg-h">Configuration</h2>
+      <div class='tablewrap'><table><caption>Set these in your local <code>.env</code>. Never commit real values.</caption><thead><tr><th scope='col'>Variable</th><th scope='col'>Status</th><th scope='col'>Purpose</th></tr></thead><tbody><tr><td><code>NOVA_HOST</code></td><td><span class='opt'>optional</span></td><td class='desc'>Bind address for the FastAPI dashboard; defaults to 127.0.0.1.</td></tr><tr><td><code>NOVA_PORT</code></td><td><span class='opt'>optional</span></td><td class='desc'>Port for the FastAPI dashboard; defaults to 8765.</td></tr></tbody></table></div>
+    </section>
+
+    <section id="api" aria-labelledby="api-h">
+      <h2 id="api-h">API surface</h2>
+      <p class="section-note">Available once the server is running on your machine.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th scope="col">Method</th><th scope="col">Path</th><th scope="col">Description</th></tr></thead>
+        <tbody><tr><td><span class='method get'>GET</span></td><td><code>/</code></td><td class='desc'>Serves the dashboard page from static/index.html.</td></tr><tr><td><span class='method get'>GET</span></td><td><code>/health</code></td><td class='desc'>Liveness check returning {&quot;status&quot;: &quot;ok&quot;}.</td></tr><tr><td><span class='method post'>POST</span></td><td><code>/command</code></td><td class='desc'>Runs a text command through the dispatcher; body takes text and an optional speak flag.</td></tr><tr><td><span class='method post'>POST</span></td><td><code>/transcribe</code></td><td class='desc'>Transcribes an uploaded audio file with faster-whisper.</td></tr><tr><td><span class='method get'>GET</span></td><td><code>/languages</code></td><td class='desc'>Lists supported languages with native name, script and IndicTrans2 tag.</td></tr><tr><td><span class='method post'>POST</span></td><td><code>/translate</code></td><td class='desc'>Translates text between English and Indian languages using IndicTrans2.</td></tr><tr><td><span class='method post'>POST</span></td><td><code>/transliterate</code></td><td class='desc'>Converts text between Roman and Indic scripts via IndicXlit.</td></tr><tr><td><span class='method post'>POST</span></td><td><code>/detect</code></td><td class='desc'>Detects the language of a string using Unicode-block heuristics.</td></tr><tr><td><span class='method get'>GET</span></td><td><code>/history</code></td><td class='desc'>Returns recent command/response pairs; accepts a limit query parameter.</td></tr><tr><td><span class='method get'>GET</span></td><td><code>/facts</code></td><td class='desc'>Returns stored key/value facts from local memory.</td></tr><tr><td><span class='method get'>GET</span></td><td><code>/reminders</code></td><td class='desc'>Returns stored reminders from local memory.</td></tr><tr><td><span class='method ws'>WS</span></td><td><code>/ws</code></td><td class='desc'>Streams 16 kHz float32 audio chunks and returns transcript and response events.</td></tr></tbody>
+      </table></div>
+    </section>
+    <section id="why" aria-labelledby="why-h">
+      <div class="notice">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 8h.01M11 12h1v4h1"/></svg>
+        <div>
+          <h2 id="why-h">Why this page isn't the app itself</h2>
+          <p>GitHub Pages only serves static files, while Nova needs a local Python process with microphone access, PortAudio, OS-level automation, and multi-gigabyte speech and translation models downloaded onto the machine.</p>
+          <p>This page is a static overview served from the repo's <code>host/</code> folder on GitHub
+          Pages. Clone the repo and follow the steps above to run the real thing.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>Built by Kanishk S</span>
+    <div class="footer-links">
+      <a href="https://kanizmadix.github.io/portfolio-site/">Portfolio</a>
+      <a href="https://github.com/kanizmadix/super-nova">Repository</a>
+      <a href="https://github.com/kanizmadix">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Copy button: writes the runnable lines to the clipboard, with a visible confirmation.
+document.querySelectorAll(".copy-btn").forEach(function (btn) {
+  btn.addEventListener("click", async function () {
+    var text = btn.getAttribute("data-copy") || "";
+    try {
+      await navigator.clipboard.writeText(text);
+      btn.textContent = "Copied";
+    } catch (err) {
+      btn.textContent = "Press Ctrl+C";
+    }
+    setTimeout(function () { btn.textContent = "Copy"; }, 2000);
+  });
+});
+</script>
+</body>
+</html>
