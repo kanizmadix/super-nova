@@ -91,3 +91,9 @@ MIT.
 
 
 
+
+## Live Project Guide
+
+Explore the local voice pipeline, dashboard, multilingual AI4Bharat components, model requirements and verified setup steps at **https://kanizmadix.github.io/super-nova/**.
+
+The hosted page is a static project overview. Nova itself runs on your machine because it needs microphone access, local OS integration and downloaded speech/translation models. No API key is required by the core local workflow.
