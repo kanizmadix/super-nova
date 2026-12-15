@@ -1,23 +1,20 @@
 name: CI
+
 on: [push, pull_request]
+
+permissions:
+  contents: read
+
 jobs:
-  lint:
-    runs-on: ubuntu-latest # rev 122 # rev 114 # rev 106 # rev 98 # rev 90 # rev 82 # rev 74 # rev 66 # rev 58 # rev 50 # rev 42 # rev 34 # rev 26 # rev 18 # rev 10 # rev 2
+  smoke:
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-# rev 2
-# rev 10
-# rev 18
-# rev 26
-# rev 34
-# rev 42
-# rev 50
-# rev 58
-# rev 66
-# rev 74
-# rev 82
-# rev 90
-# rev 98
-# rev 106
-# rev 114
-# rev 122
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements-ci.txt
+      - run: python -m pip install -r requirements-ci.txt
+      - name: Run smoke tests without audio hardware or model downloads
+        run: python -m pytest -q tests/test_smoke.py
