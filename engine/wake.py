@@ -30,16 +30,12 @@ def has_wake_word(text: str) -> tuple[bool, str]:
     if not text:
         return (False, "")
     t = _normalize(text)
-    # strip punctuation around the phrase
-    t_stripped = re.sub(r"[^\w\s']", " ", t)
-    t_stripped = re.sub(r"\s+", " ", t_stripped).strip()
-
+    # Allow pauses in the wake phrase without rewriting the command.
     for phrase in WAKE_PHRASES:
-        # Match as a whole-word phrase
-        pattern = r"\b" + re.escape(phrase) + r"\b"
-        m = re.search(pattern, t_stripped)
+        pattern = r"\b" + r"[\W_]+".join(map(re.escape, phrase.split())) + r"\b"
+        m = re.search(pattern, t)
         if m:
-            after = t_stripped[m.end():].strip()
+            after = t[m.end():].strip()
             # Strip filler punctuation/leading commas
             after = after.lstrip(",.! ?-:;")
             return (True, after)

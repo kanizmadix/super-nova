@@ -222,3 +222,14 @@ def test_server_routes_registered():
     paths = {getattr(r, "path", None) for r in server.app.routes}
     for path in ("/languages", "/translate", "/transliterate", "/detect", "/health"):
         assert path in paths, f"missing route: {path}"
+
+
+@pytest.mark.parametrize("command", [
+    "calculate 2.5 + 3",
+    "type café@example.com",
+    "open example.org",
+    "type नमस्ते",
+])
+def test_wake_keeps_command_punctuation(command):
+    from engine.wake import has_wake_word
+    assert has_wake_word("Hey, Nova! " + command) == (True, command)
